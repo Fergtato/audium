@@ -1,0 +1,16 @@
+# Audium as a TrueNAS custom app. tools/deploy.sh fills in the values from .env, copies the built files and applies this.
+services:
+  audium:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    ports:
+      - "30268:8080"
+    environment:
+      NAVIDROME_URL: ${NAVIDROME_URL}
+    volumes:
+      - ${APP_DIR}/templates:/etc/nginx/templates:ro
+      - ${APP_DIR}/dist:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 3s

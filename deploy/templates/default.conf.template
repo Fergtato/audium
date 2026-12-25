@@ -1,0 +1,46 @@
+# Serves Audium and passes /rest and /auth to Navidrome (NAVIDROME_URL).
+log_format quiet '$remote_addr "$request_method $uri" $status';  # no query strings: they carry sign-in tokens
+map $http_x_forwarded_proto $fwd_proto { default $http_x_forwarded_proto; '' $scheme; }
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    access_log /dev/stdout quiet;
+    client_max_body_size 2m;
+    absolute_redirect off;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json;
+
+    set $csp "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob: http: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+
+    location ~ ^/(rest|auth)/ {
+        proxy_pass ${NAVIDROME_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header Connection "";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        # Audio: pass ranges straight through (iOS needs them) and don't spool songs to disk.
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; add_header X-Content-Type-Options nosniff always; try_files $uri =404; }
+    location /icons/ { add_header Cache-Control "public, max-age=604800"; try_files $uri =404; }
+    location = /healthz { access_log off; default_type text/plain; return 200 "ok"; }
+    location / {
+        add_header Cache-Control "no-cache";
+        add_header Content-Security-Policy $csp always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        types { text/html html; application/javascript js; image/svg+xml svg; application/manifest+json webmanifest; }
+        try_files $uri /index.html;
+    }
+}
