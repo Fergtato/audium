@@ -7,10 +7,33 @@ services:
       - "30268:8080"
     environment:
       NAVIDROME_URL: ${NAVIDROME_URL}
+      API_URL: http://api:8090
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: "1"
+      BUILD: ${BUILD}
     volumes:
       - ${APP_DIR}/templates:/etc/nginx/templates:ro
       - ${APP_DIR}/dist:/usr/share/nginx/html:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 30s
+      timeout: 3s
+  # Requests for new music through Lidarr. Not published: only reached through the one above.
+  api:
+    image: node:24-alpine
+    restart: unless-stopped
+    command: ["node", "/app/index.mjs"]
+    init: true
+    user: "${APP_UID}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NAVIDROME_URL: ${NAVIDROME_URL}
+      BUILD: ${BUILD}
+    volumes:
+      - ${APP_DIR}/server:/app:ro
+      - ${APP_DIR}/data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8090/healthz || exit 1"]
       interval: 30s
       timeout: 3s

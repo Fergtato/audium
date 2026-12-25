@@ -439,3 +439,27 @@ html[data-player] .au-toast { bottom: 100px; }
 /* Over the full player a toast sits under its header, clear of the controls. */
 html:has(.au-full) .au-toast { top: calc(var(--safe-top, 0px) + 64px); bottom: auto; }
 @media (max-width: 360px) { .au-transport.is-big { gap: 0; } }
+
+/* ---- getting new music ---- */
+.au-get__btn, .au-get__state { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; border-radius: 50%; }
+.au-get__btn { width: 32px; height: 32px; padding: 0; background: var(--accent); color: var(--on-accent); border: 0; cursor: pointer; }
+.au-get__btn::before { content: ""; position: absolute; inset: -8px -8px -4px -4px; }
+.au-get__btn:active { transform: scale(0.94); }
+.au-get__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.au-get__state { width: 24px; height: 24px; background: var(--bg-200); color: var(--ink-100); border: 1px solid var(--line-200); pointer-events: none; }
+.au-get__top { margin-top: 0; }
+.au-get__ico { flex: none; width: 56px; height: 100%; display: grid; place-items: center; background: var(--bg-400); color: var(--accent); }
+.au-preview { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 56px; padding: 6px var(--space-2); background: none; border: 0; border-radius: var(--radius-md); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.au-preview:disabled { cursor: default; opacity: 0.55; }
+.au-preview:active:not(:disabled) { background: var(--fill-active); }
+@media (hover: hover) { .au-preview:hover:not(:disabled) { background: var(--fill-hover); } }
+.au-preview:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.au-preview.is-on strong { color: var(--accent); }
+.au-preview .au-pick__text { flex: 1; }
+.au-preview .mu-track__n { flex: none; width: 24px; text-align: center; }
+.au-preview__art { position: relative; flex: none; width: 44px; }
+.au-wanted { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line-100); }
+.au-missing { display: flex; flex-direction: column; gap: var(--space-3); }
+.au-set__places { display: flex; flex-direction: column; gap: var(--space-3); max-width: none; }
+.au-set__note.mu-conn__form { max-width: 520px; padding: var(--space-4) 0; }
+@media (max-width: 639px) { .mu-field .cx-select { height: 44px; font-size: 16px; } .au-set__places .mu-add__selects { grid-template-columns: 1fr; } }

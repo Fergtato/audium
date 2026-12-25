@@ -10,6 +10,7 @@ import { useRouter } from "../lib/router";
 import { errText, toast } from "../lib/toast";
 import { EQ_BANDS, stopAll, volumeWorks } from "../player/engine";
 import { Frame, Slider } from "../ui";
+import { LidarrSettingsBox } from "./lidarr";
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => <section className="mu-row au-set"><header className="mu-row__head"><h2 className="cx-label">{title}</h2></header><div className="au-set__box">{children}</div></section>;
 const Line = ({ name, hint, children }: { name: string; hint?: string; children: ReactNode }) => <div className="au-set__line"><span><strong>{name}</strong>{hint && <span>{hint}</span>}</span><div>{children}</div></div>;
@@ -59,6 +60,7 @@ export function SettingsPage() {
         {me?.admin && <Line name="Scan for new music" hint="Asks Navidrome to look through its folders."><Button size="sm" onClick={() => void api.startScan().then(() => toast("Scan started"), (e) => toast(errText(e)))}>Scan</Button></Line>}
         <Line name="Downloads" hint={used !== null ? `Audium uses ${bytes(used)} on this device` : undefined}><Button size="sm" onClick={() => navigate("/downloads")}>Manage</Button></Line>
       </Group>
+      {me?.admin && <Group title="Lidarr: get new music"><LidarrSettingsBox /></Group>}
       <Group title="Account">
         <Line name={me?.name ?? ""} hint={me?.admin ? "Admin" : `Signed in as ${me?.user}`}><Button size="sm" icon="logout" onClick={async () => { if (await dialog.confirm("Sign out of Audium on this device? Downloads stay here for next time.", { confirmLabel: "Sign out" })) { stopAll(); resetLibrary(); queryClient.clear(); setSession(null); navigate("/", { replace: true }); } }}>Sign out</Button></Line>
       </Group>

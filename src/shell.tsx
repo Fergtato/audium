@@ -4,6 +4,7 @@ import { getSession, onSession } from "./lib/api";
 import { usePlaylists } from "./lib/data";
 import { loadDownloads, useDownloads } from "./lib/downloads";
 import { isIOS } from "./lib/format";
+import { stopPreview, useCanGet, useRequests } from "./lib/get";
 import { loadLibrary, useLibrary } from "./lib/library";
 import { useRouter } from "./lib/router";
 import { attachSwipeBack } from "./lib/swipeBack";
@@ -14,6 +15,7 @@ import { MiniPlayer, NowPlaying, PlayerBar, SidePanel } from "./player/ui";
 import { cycleRepeat, flushScrobbles, next, player, position, prev, seek, setShuffle, setVolume, toggle, toggleMute, usePlayer } from "./player/engine";
 import { toggleSide } from "./player/open";
 import { AlbumPage, ArtistPage, GenrePage, MixPage, PlaylistPage } from "./views/detail";
+import { GetAlbumPage, GetArtistPage, GetPage, RequestsPage } from "./views/get";
 import { Home } from "./views/home";
 import { DownloadsPage, LibraryPage, LikedPage, RadioPage, StatsPage } from "./views/library";
 import { Login } from "./views/login";
@@ -22,7 +24,7 @@ import { SettingsPage } from "./views/settings";
 
 function Page() {
   const { path } = useRouter();
-  const [, a, raw] = path.split("/");
+  const [, a, raw, sub] = path.split("/");
   const id = raw ? decodeURIComponent(raw) : "";
   switch (a) {
     case "search": return <SearchPage />;
@@ -32,6 +34,8 @@ function Page() {
     case "radio": return <RadioPage />;
     case "stats": return <StatsPage />;
     case "settings": return <SettingsPage />;
+    case "get": return raw === "artist" ? <GetArtistPage key={sub} id={Number(sub)} /> : raw === "album" ? <GetAlbumPage key={sub} id={Number(sub)} /> : <GetPage />;
+    case "requests": return <RequestsPage />;
     case "album": return <AlbumPage key={id} id={id} />;
     case "artist": return <ArtistPage key={id} id={id} />;
     case "playlist": return <PlaylistPage key={id} id={id} />;
@@ -45,6 +49,7 @@ function Side() {
   const { path, search, navigate } = useRouter();
   const lists = usePlaylists().data ?? [];
   const lib = useLibrary(), dl = useDownloads();
+  const can = useCanGet(), reqs = useRequests(can).data;
   const tab = new URLSearchParams(search).get("tab") ?? "playlists";
   return (
     <Sidebar
@@ -58,6 +63,7 @@ function Side() {
           { id: "/library?tab=songs", label: "Songs", icon: "music", count: lib.songs.length || undefined }, { id: "/radio", label: "Radio", icon: "radio" },
           { id: "/downloads", label: "Downloads", icon: "download", count: Object.keys(dl.items).length || undefined },
         ] },
+        ...(can ? [{ label: "New music", items: [{ id: "/get", label: "Get music", icon: "sparkle" as IconName }, { id: "/requests", label: "Requests", icon: "inbox" as IconName, count: reqs?.queue.length || undefined }] }] : []),
         { label: "Playlists", items: [{ id: "/library?tab=playlists", label: "All playlists", icon: "grid" }, ...lists.map((p) => ({ id: `/playlist/${p.id}`, label: p.name, icon: "list" as IconName, count: p.songCount }))], add: "New playlist", onAdd: () => openAdd([]) },
       ]}
       footer={<button type="button" className="cx-nav" aria-current={path === "/settings" ? "page" : undefined} onClick={() => navigate("/settings")}><Icon name="sliders" size={16} /><span className="cx-nav__label">Settings</span></button>}
@@ -139,6 +145,8 @@ function Main() {
     return attachSwipeBack(main.current, () => ((history.state as { audiumIdx?: number } | null)?.audiumIdx ?? 0) > 0, isLayerOpen);
   }, [phone]);
   useEffect(() => { document.documentElement.toggleAttribute("data-player", has); }, [has]);
+  const playing = usePlayer((s) => s.playing);
+  useEffect(() => { if (playing) stopPreview(); }, [playing]);
   return (
     <div className="au-app">
       <div className="cx-shell">

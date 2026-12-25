@@ -16,8 +16,11 @@ nas "bash -c 'test -w $APP_DIR'" || {
 }
 [ -d node_modules ] || npm ci
 npm run build
-# Old hashed files stay on the NAS, so a page that is already open keeps working.
-tar -czf - dist -C deploy templates | nas "bash -c 'tar -xzf - --no-same-owner --no-same-permissions -C $APP_DIR'"
+# Old hashed files stay on the NAS, so a page that is already open keeps working. data/ (Lidarr's address and key) is never touched.
+tar -czf - dist -C deploy templates -C .. --transform 's,^dist-server,server,' dist-server | nas "bash -c 'tar -xzf - --no-same-owner --no-same-permissions -C $APP_DIR && mkdir -p $APP_DIR/data && chmod 700 $APP_DIR/data'"
+export APP_UID BUILD
+APP_UID=$(nas 'echo $(id -u):$(id -g)')
+BUILD=$(cat dist-server/index.mjs deploy/templates/* | sha256sum | cut -c1-12) # changes when the containers need a restart
 python3 -c 'import os,string,sys; sys.stdout.write(string.Template(open("compose.yaml").read()).substitute(os.environ))' | nas "bash -c 'cat > $APP_DIR/compose.yaml'"
 nas "APP_DIR=$APP_DIR python3 -" <<'PY'
 import json, os, subprocess

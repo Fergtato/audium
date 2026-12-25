@@ -9,6 +9,7 @@ import { useRouter } from "../lib/router";
 import { errText, toast } from "../lib/toast";
 import { playLater, playSongs, type Source } from "../player/engine";
 import { openAdd, openMenu } from "../menu";
+import { MissingAlbums } from "./get";
 import { AlbumCard, ArtistCard, Blank, Cover, Failed, Frame, Mosaic, PlayPair, Shelf, Skeletons, TrackList, TrackRow, artistTo, albumTo, moved, playlistTo, useReorder, useSentinel } from "../ui";
 
 function DownloadBtn({ songs }: { songs: Song[] }) {
@@ -98,6 +99,7 @@ export function ArtistPage({ id }: { id: string }) {
       {popular.length > 0 && <section className="mu-row"><header className="mu-row__head"><h2 className="cx-label">Popular</h2>{popular.length > 5 && <Button size="sm" variant="ghost" iconRight={all ? "arrow-up" : "chevron-down"} onClick={() => setAll(!all)}>{all ? "Show less" : "Show more"}</Button>}</header><TrackList songs={popular} source={source} artist={false} plays limit={all ? 20 : 5} /></section>}
       <Shelf title="Albums" items={a ? own.filter((x) => !isShort(x)) : undefined} loading={q.isPending} render={(x) => <AlbumCard key={x.id} a={x} sub={x.year} />} />
       <Shelf title="Singles and EPs" items={own.filter(isShort)} render={(x) => <AlbumCard key={x.id} a={x} sub={x.year} />} />
+      <MissingAlbums name={a?.name} />
       <Shelf title="Appears on" items={feat} render={(x) => <AlbumCard key={x.id} a={x} />} />
       <Shelf title="Fans also like" round items={info.data?.similarArtist?.filter((x) => x.id)} render={(x) => <ArtistCard key={x.id} a={x} />} />
       {bio && <section className="mu-row"><header className="mu-row__head"><h2 className="cx-label">About</h2></header><p className={`au-bio${read ? "" : " is-cut"}`}>{bio}</p>{bio.length > 320 && <Button size="sm" variant="ghost" className="au-fit" onClick={() => setRead(!read)}>{read ? "Show less" : "Read more"}</Button>}</section>}

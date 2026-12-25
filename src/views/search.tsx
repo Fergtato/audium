@@ -6,6 +6,7 @@ import { useGenres } from "../lib/data";
 import { plural } from "../lib/format";
 import { useRouter } from "../lib/router";
 import { readJson, writeJson } from "../lib/store";
+import { SearchMore } from "./get";
 import { AlbumCard, ArtistCard, Blank, Cover, Failed, Frame, Shelf, TrackList, albumTo, artistTo } from "../ui";
 
 const RECENT = "audium.searches";
@@ -63,6 +64,7 @@ export function SearchPage() {
             : <div className={`mu-grid${kind === "artist" ? " mu-grid--round" : ""}`}>{d.artists.map((a) => <ArtistCard key={a.id} a={a} />)}{d.albums.map((a) => <AlbumCard key={a.id} a={a} />)}</div>}
         </div>
       )}
+      {dq && <SearchMore q={dq} kind={kind} />}
     </Frame>
   );
 }

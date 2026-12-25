@@ -6,6 +6,7 @@ import { refresh, useAlbumPages, useArtists, usePlaylists, useStarred, useStatio
 import { useDialog } from "../lib/Dialog";
 import { cancelDownloads, removeDownloads, useDownloads } from "../lib/downloads";
 import { bytes, longTime, plural } from "../lib/format";
+import { useCanGet, useRequests } from "../lib/get";
 import { useLibrary } from "../lib/library";
 
 import { useRouter } from "../lib/router";
@@ -30,6 +31,7 @@ export function LibraryPage() {
 
 function Playlists() {
   const p = usePlaylists(), liked = useStarred(), dl = useDownloads(), st = useStations();
+  const can = useCanGet(), reqs = useRequests(can).data;
   const { navigate } = useRouter();
   const Row = ({ to, art, name, sub }: { to: string; art: React.ReactNode; name: string; sub: string }) => (
     <li><a className="au-pick" href={to} onClick={(e) => { e.preventDefault(); navigate(to); }}><span className="au-pick__art">{art}</span><span className="au-pick__text"><strong>{name}</strong><span className="mu-sub">{sub}</span></span><Icon name="chevron-right" size={16} /></a></li>
@@ -41,6 +43,7 @@ function Playlists() {
         <Row to="/downloads" art={<Tile icon="download" />} name="Downloads" sub={`${plural(Object.keys(dl.items).length, "song")} on this device`} />
         <Row to="/radio" art={<Tile icon="radio" />} name="Radio" sub={plural(st.data?.length ?? 0, "station")} />
         <Row to="/stats" art={<Tile icon="chart" />} name="Your listening" sub="Top artists, albums and songs" />
+        {can && <Row to="/get" art={<Tile icon="sparkle" />} name="Get music" sub={reqs?.queue.length ? `${reqs.queue.length} downloading` : "Find and request new music"} />}
       </ul>
       {p.isError ? <Failed error={p.error} retry={() => void p.refetch()} /> : (
         <section className="mu-row"><header className="mu-row__head"><h2 className="cx-label">Playlists</h2></header>

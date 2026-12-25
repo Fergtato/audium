@@ -3,6 +3,7 @@ import { Button, Icon, usePhone } from "@cortex/ui";
 import { coverUrl, getSession } from "../lib/api";
 import { getAlbum, queryClient, useAlbums, useArtists, useNowPlaying, usePlaylists, useStarred } from "../lib/data";
 import { seeded, shuffled, today } from "../lib/format";
+import { useCanGet } from "../lib/get";
 import { buildMixes, useLibrary } from "../lib/library";
 import { useRouter } from "../lib/router";
 import { findHandoff, playLater, takeHandoff, usePlayer, type Handoff } from "../player/engine";
@@ -11,7 +12,7 @@ import { AlbumCard, ArtistCard, Blank, Cover, Failed, Frame, MixCard, PlaylistCa
 let asked = false;
 export function Home() {
   const { navigate } = useRouter();
-  const phone = usePhone();
+  const phone = usePhone(), can = useCanGet();
   const newest = useAlbums("newest"), recent = useAlbums("recent"), frequent = useAlbums("frequent"), random = useAlbums("random");
   const lists = usePlaylists(), liked = useStarred(), artists = useArtists(), others = useNowPlaying();
   const lib = useLibrary();
@@ -34,7 +35,7 @@ export function Home() {
   if (newest.isError) return <Frame crumbs={["Home"]}><Failed error={newest.error} retry={() => void queryClient.invalidateQueries()} /></Frame>;
   const wash = hero && coverUrl(hero.coverArt, 300);
   return (
-    <Frame crumbs={[hello]} actions={phone ? <><Button size="sm" variant="ghost" icon="chart" aria-label="Your listening" onClick={() => navigate("/stats")} /><Button size="sm" variant="ghost" icon="sliders" aria-label="Settings" onClick={() => navigate("/settings")} /></> : undefined}>
+    <Frame crumbs={[hello]} actions={phone ? <>{can && <Button size="sm" variant="ghost" icon="sparkle" aria-label="Get music" onClick={() => navigate("/get")} />}<Button size="sm" variant="ghost" icon="chart" aria-label="Your listening" onClick={() => navigate("/stats")} /><Button size="sm" variant="ghost" icon="sliders" aria-label="Settings" onClick={() => navigate("/settings")} /></> : undefined}>
       {hand && !playing && (
         <div className="au-hand">
           <Icon name="refresh" size={16} />

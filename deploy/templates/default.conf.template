@@ -1,4 +1,4 @@
-# Serves Audium and passes /rest and /auth to Navidrome (NAVIDROME_URL).
+# Serves Audium, passes /rest and /auth to Navidrome (NAVIDROME_URL) and /api to the request server (API_URL).
 log_format quiet '$remote_addr "$request_method $uri" $status';  # no query strings: they carry sign-in tokens
 map $http_x_forwarded_proto $fwd_proto { default $http_x_forwarded_proto; '' $scheme; }
 server {
@@ -15,7 +15,7 @@ server {
     gzip_min_length 1024;
     gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json;
 
-    set $csp "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob: http: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+    set $csp "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: http: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
     location ~ ^/(rest|auth)/ {
         proxy_pass ${NAVIDROME_URL};
@@ -30,6 +30,17 @@ server {
         proxy_read_timeout 1h;
         proxy_send_timeout 1h;
         add_header X-Content-Type-Options nosniff always;
+    }
+
+    # Requests for new music. Looked up per request, so the player still starts and works when this server is down.
+    location /api/ {
+        resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+        set $api ${API_URL};
+        proxy_pass $api;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header Connection "";
+        proxy_read_timeout 90s;
     }
 
     location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; add_header X-Content-Type-Options nosniff always; try_files $uri =404; }

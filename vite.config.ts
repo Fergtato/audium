@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from "vite";
 
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const target = loadEnv("", at("."), "NAVIDROME").NAVIDROME_URL ?? "http://127.0.0.1:4533";
-const proxy = Object.fromEntries(["/rest", "/auth"].map((p) => [p, { target, changeOrigin: true }]));
+const proxy = Object.fromEntries(["/rest", "/auth"].map((p) => [p, { target, changeOrigin: true }]).concat([["/api", { target: "http://127.0.0.1:8090", changeOrigin: true }]]));
 
 export default defineConfig({
   plugins: [react()],
