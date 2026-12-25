@@ -14,4 +14,9 @@ assert.equal(pick(of("OK Computer|Album|Live", "OK Computer"), "OK Computer"), "
 assert.equal(pick(of("無罪モラトリアム", "勝訴ストリップ"), "勝訴ストリップ"), "勝訴ストリップ|Album");
 assert.equal(pick(of("無罪モラトリアム"), "勝訴ストリップ"), undefined);
 assert.equal(normName("Sigur Rós"), "sigur ros"); assert.equal(normName("The Beatles"), "beatles"); assert.equal(normName("Simon & Garfunkel"), "simon and garfunkel"); assert.notEqual(normName("()"), "");
+assert.equal(pick(of("Fearless"), "Fearless (Taylor's Version)"), undefined);
+assert.equal(pick(of("Fearless", "Fearless (Taylor's Version)"), "Fearless (Taylor's Version)"), "Fearless (Taylor's Version)|Album");
+assert.equal(pick(of("Fearless (Taylor's Version)", "Fearless"), "Fearless"), "Fearless|Album");
+assert.equal(pick(of("Queen", "Queen|Album|Compilation"), "Queen", "compile"), "Queen|Album|Compilation");
+assert.notEqual(normName("バス"), normName("パス")); assert.notEqual(normName("की"), normName("का"));
 console.log("matching: all passed");
