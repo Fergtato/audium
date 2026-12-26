@@ -19,16 +19,16 @@ Audium is a web app for [Navidrome](https://www.navidrome.org) that behaves like
 
 ## What you get
 
-| | |
-| :-- | :-- |
-| **Mixes made for you** | On repeat, a mix for each genre you play, new arrivals, never played, old favourites and decades. Made fresh every day from your own listening. |
-| **A proper player** | Synced lyrics, shuffle, repeat, sleep timer, playback speed and a queue you drag into order. When your music ends, similar songs carry on. |
-| **Playlists** | Make, edit and reorder them, with suggested songs at the bottom. |
-| **Downloads** | Keep songs, albums and playlists on your device, at the quality you choose. |
-| **Your listening** | Time listened, top songs, artists, albums and genres. |
-| **Move between devices** | Stop on the computer, then carry on from the same song on your phone. |
-| **Internet radio** | Your Navidrome stations, plus a radio of similar songs from any song or artist. |
-| **Made for touch** | Hold a song for its menu, swipe it to queue it, swipe the artwork to skip, drag the player down to close it. |
+<table>
+  <tr><td width="24%"><strong>Mixes made for you</strong></td><td>On repeat, a mix for each genre you play, new arrivals, never played, old favourites and decades. Made fresh every day from your own listening.</td></tr>
+  <tr><td width="24%"><strong>A proper player</strong></td><td>Synced lyrics, shuffle, repeat, sleep timer, playback speed and a queue you drag into order. When your music ends, similar songs carry on.</td></tr>
+  <tr><td width="24%"><strong>Playlists</strong></td><td>Make, edit and reorder them, with suggested songs at the bottom.</td></tr>
+  <tr><td width="24%"><strong>Downloads</strong></td><td>Keep songs, albums and playlists on your device, at the quality you choose.</td></tr>
+  <tr><td width="24%"><strong>Your listening</strong></td><td>Time listened, top songs, artists, albums and genres.</td></tr>
+  <tr><td width="24%"><strong>Move between devices</strong></td><td>Stop on the computer, then carry on from the same song on your phone.</td></tr>
+  <tr><td width="24%"><strong>Internet radio</strong></td><td>Your Navidrome stations, plus a radio of similar songs from any song or artist.</td></tr>
+  <tr><td width="24%"><strong>Made for touch</strong></td><td>Hold a song for its menu, swipe it to queue it, swipe the artwork to skip, drag the player down to close it.</td></tr>
+</table>
 
 Accounts, likes, ratings, playlists and play counts all stay in Navidrome, so your other apps see them too.
 
@@ -57,7 +57,7 @@ The same app, with a sidebar, lyrics and queue beside the page, crossfade, volum
 
 ## Get new music
 
-<img src="docs/images/request.webp" width="270" align="right" alt="Requesting an album on an iPhone, then watching it download.">
+<img src="docs/images/request.webp" width="33%" align="right" alt="Requesting an album on an iPhone, then watching it download.">
 
 Connect [Lidarr](https://lidarr.audio) and Audium shows what's missing from your library.
 
