@@ -1,7 +1,9 @@
 // Puts the README's pictures together from the sleeves (ART) and screenshots (RAW). Runs in the Playwright container; see make.sh.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { CATALOGUE, LIBRARY } from "./demo.mjs";
 import { FONTS } from "./fonts.mjs";
+import { HERO_BASE, hero } from "./hero.mjs";
 const pw = createRequire(import.meta.url)(process.env.PW ?? "playwright"), { ART, RAW, OUT, TMP } = process.env;
 const b = await pw.chromium.launch();
 const cover = (a, x) => `file://${ART}/${encodeURIComponent(a)}/${encodeURIComponent(x).replace(/'/g, "%27")}/cover.jpg`, raw = (n) => `file://${RAW}/${n}.png`;
@@ -22,23 +24,11 @@ const CSS = `
 const battery = `<svg width="42" height="12" viewBox="0 0 42 12" fill="#ededea"><rect y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="18.5" y=".5" width="20" height="11" rx="3.5" fill="none" stroke="#ededea" opacity=".5"/><rect x="20.5" y="2.5" width="14" height="7" rx="2"/><rect x="40" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg>`;
 export const phone = (shot, style = "") => `<div class="ph" style="${style}"><div><div class="st"><span>9:41</span><i></i>${battery}</div><img src="${raw(shot)}"><span class="hm"></span></div></div>`;
 
-/* 1. The banner: the logo's level bars, built from sleeves, and the accent block as the record you don't have yet. */
+/* 1. The banner: the logo's towers in isometric, faced with sleeves (hero.mjs) */
 {
-  const W = 1280, H = 600, w = 160, gap = 28, x0 = 700, floor = 640;
-  const cols = [[1.54, [["Cass Okoro", "Four Rooms"], ["Odette Marsh", "Hedgerow"]]], [2.46, [["Marlowe Tide", "Saltwater Rooms"], ["Juno Vance", "Continue?"], ["The Paper Lanterns", "Loud House"]]], [1, [["Marlowe Tide", "Low Sun, Long Road"]]]];
-  const uri = (buf, t) => `data:image/${t};base64,${buf.toString("base64")}`;
-  const base = await draw("hero-base", W, H, `<div style="position:absolute;inset:0;background:#0a0a0b"></div>
-    <div style="position:absolute;left:72px;top:176px;font-size:148px;font-weight:600;letter-spacing:-8px;line-height:1">Audium</div>
-    <div style="position:absolute;left:80px;top:350px;width:520px;font-size:32px;line-height:1.3;letter-spacing:-.6px;color:#b9b9b4">A music player for the library you own. Runs on Navidrome, made for the iPhone first.</div>`, { type: "jpg" });
-  let out = "";
-  for (const [i, [h, sleeves]] of cols.entries()) {
-    const tall = Math.round(h * w) + 40;
-    const img = await draw(`hero-${i}`, w, tall, `<div style="position:absolute;inset:0;background:#0a0a0b"></div>${sleeves.map(([a, t], k) => `<img src="${cover(a, t)}" width="${w}" style="position:absolute;top:${k * w}px">`).join("")}`, { type: "jpg" });
-    out += `<g class="up" style="animation-delay:${0.1 + i * 0.13}s"><image href="${uri(img, "jpeg")}" x="${x0 + i * (w + gap)}" y="${floor - tall}" width="${w}" height="${tall}" clip-path="url(#c${i})"/><clipPath id="c${i}"><rect x="${x0 + i * (w + gap)}" y="${floor - tall}" width="${w}" height="${tall + 40}" rx="14"/></clipPath></g>`;
-  }
-  const mx = x0 + 2 * (w + gap), mh = Math.round(1.54 * w), my = floor - 40 - w - 62 - mh;
-  out += `<g class="down"><rect x="${mx}" y="${my}" width="${w}" height="${mh}" rx="14" fill="#2fd9b4"/><path d="M${mx + w / 2} ${my + mh / 2 - 26}v52M${mx + w / 2 - 26} ${my + mh / 2}h52" stroke="#06231d" stroke-width="9" stroke-linecap="round"/></g>`;
-  writeFileSync(`${OUT}/hero.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><title>Audium: a music player for the library you own</title><style>.up{animation:up .9s cubic-bezier(.16,1,.3,1) backwards}.down{animation:down 1s cubic-bezier(.3,1.35,.5,1) .85s backwards}@keyframes up{from{transform:translateY(480px)}}@keyframes down{from{transform:translateY(-420px)}}@media(prefers-reduced-motion:reduce){.up,.down{animation:none}}</style><clipPath id="card"><rect width="${W}" height="${H}" rx="24"/></clipPath><g clip-path="url(#card)"><image href="${uri(base, "jpeg")}" width="${W}" height="${H}"/>${out}</g></svg>`);
+  const sleeves = [...LIBRARY, ...CATALOGUE].flatMap((a) => a.albums.map((x) => cover(a.name, x.title)));
+  const base = await draw("hero-base", HERO_BASE.w, HERO_BASE.h, HERO_BASE.html, { type: "jpg" });
+  await hero({ draw, sleeves, out: OUT, base });
 }
 
 /* 2. Phones, standing at different heights like the logo's bars */
