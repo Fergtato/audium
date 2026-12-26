@@ -184,3 +184,7 @@ npm run dev:server   # requests for new music, in another terminal
 They show the real app playing a made-up library. The artists, albums and sleeves are invented and drawn by `tools/readme/demo.mjs`. After changing how the app looks, `tools/readme/make.sh` takes them all again.
 
 </details>
+
+## Licence
+
+Audium is open source under the [MIT License](LICENSE). Use it, change it and share it; just keep the copyright notice.
