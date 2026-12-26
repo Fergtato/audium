@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.svg" width="100%" alt="Audium: a music player for the library you own. Album sleeves stacked as level bars, with one mint block marked with a plus.">
+  <img src="docs/images/hero.svg" width="100%" alt="Audium: a music player for the library you own. The logo's four towers drawn in 3D, faced with album sleeves, and a mint block with a plus in front.">
 </p>
 
 <p align="center">
