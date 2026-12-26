@@ -1,13 +1,13 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { Button, Icon, Sidebar, isLayerOpen, usePhone, type IconName } from "@cortex/ui";
+import { attachSwipeBack, Button, Icon, isLayerOpen, PhoneBar, Sidebar, usePhone, useTheme, type IconName } from "hexium";
 import { getSession, onSession } from "./lib/api";
 import { usePlaylists } from "./lib/data";
 import { loadDownloads, useDownloads } from "./lib/downloads";
 import { isIOS } from "./lib/format";
 import { stopPreview, useCanGet, useRequests } from "./lib/get";
 import { loadLibrary, useLibrary } from "./lib/library";
+import { usePrefs } from "./lib/prefs";
 import { useRouter } from "./lib/router";
-import { attachSwipeBack } from "./lib/swipeBack";
 import { clearToast, useToast } from "./lib/toast";
 import { Mark } from "./mark";
 import { Menus, openAdd } from "./menu";
@@ -71,27 +71,21 @@ function Side() {
   );
 }
 
-const NAV: [string, string, IconName][] = [["/", "Home", "home"], ["/search", "Search", "search"], ["/library", "Library", "list"]];
+const NAV: { id: string; label: string; icon: IconName }[] = [{ id: "/", label: "Home", icon: "home" }, { id: "/search", label: "Search", icon: "search" }, { id: "/library", label: "Library", icon: "list" }];
 /* Each tab goes back to where you left it; pressing the open one again returns to its start. */
 const last: Record<string, string> = {};
 let tabNow = "/";
-function PhoneBar() {
+function Dock() {
   const { path, search, navigate } = useRouter();
-  if (NAV.some(([r]) => r === path)) tabNow = path;
+  if (NAV.some((v) => v.id === path)) tabNow = path;
   last[tabNow] = path + search;
-  return (
-    <div className="ph-bar-wrap au-dock">
-      <MiniPlayer />
-      <nav className="ph-bar cx-floating" aria-label="Main">
-        {NAV.map(([to, label, icon]) => (
-          <button key={to} type="button" className="ph-bar__btn" aria-current={tabNow === to ? "page" : undefined}
-            onClick={() => { if (tabNow === to) { if (path !== to) return navigate(to); document.querySelector(".cx-canvas")?.scrollTo({ top: 0, behavior: "smooth" }); if (to === "/search") window.dispatchEvent(new Event("audium:search")); return; } tabNow = to; navigate(last[to] ?? to); }}>
-            <Icon name={icon} size={22} /><span>{label}</span>
-          </button>
-        ))}
-      </nav>
-    </div>
-  );
+  const open = (to: string) => {
+    if (tabNow !== to) { tabNow = to; return navigate(last[to] ?? to); }
+    if (path !== to) return navigate(to);
+    document.querySelector(".cx-canvas")?.scrollTo({ top: 0, behavior: "smooth" });
+    if (to === "/search") window.dispatchEvent(new Event("audium:search"));
+  };
+  return <PhoneBar className="au-dock" items={NAV} active={tabNow} onSelect={open}><MiniPlayer /></PhoneBar>;
 }
 
 function Toast() {
@@ -124,6 +118,7 @@ function useKeys() {
 
 export function App() {
   const session = useSyncExternalStore(onSession, getSession);
+  useTheme(usePrefs().theme, "audium.theme");
   return session ? <Main key={session.user} /> : <Login />;
 }
 function Main() {
@@ -154,7 +149,7 @@ function Main() {
         <main className="cx-main" ref={main}><Page /></main>
         {!phone && <SidePanel />}
       </div>
-      {phone ? <PhoneBar /> : <PlayerBar />}
+      {phone ? <Dock /> : <PlayerBar />}
       <NowPlaying />
       <Menus />
       <Toast />

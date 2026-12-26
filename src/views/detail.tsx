@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { Button, Toggle, Modal, Input, OverflowMenu, usePhone } from "@cortex/ui";
+import { Button, Toggle, Modal, Input, OverflowMenu, usePhone } from "hexium";
 import { api, getSession, type Album, type Song } from "../lib/api";
 import { queryClient, refresh, setLiked, useAlbum, useAlbumPages, useArtist, useArtistInfo, useLiked, usePlaylist, useTopSongs } from "../lib/data";
 import { download, removeDownloads, useDownloads } from "../lib/downloads";

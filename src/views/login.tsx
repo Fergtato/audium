@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input } from "@cortex/ui";
+import { Button, Input } from "hexium";
 import { signIn } from "../lib/api";
 import { errText } from "../lib/toast";
 import { Mark } from "../mark";

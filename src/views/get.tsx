@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Button, Icon, OverflowMenu } from "@cortex/ui";
+import { Button, Icon, OverflowMenu, useDialog } from "hexium";
 import { findTitle, normName, type AlbumSummary, type ArtistSummary, type LidarrAlbum, type Track } from "../../shared/music";
 import { api, getSession } from "../lib/api";
 import { lidarr, requestAlbum, togglePreview, useAsked, useCanGet, useCatalogueAlbum, useCatalogueAlbums, useCatalogueArtist, useDiscover, useFavourites, useFindArtist, useGet, useGetSearch, useInLidarr, useLidarrArtists, useOwned, usePreview, useRelated, useRequests } from "../lib/get";
-import { useDialog } from "../lib/Dialog";
 import { bytes, clock, longTime, plural } from "../lib/format";
 import { useRouter } from "../lib/router";
 import { errText, toast } from "../lib/toast";

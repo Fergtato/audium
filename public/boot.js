@@ -1,4 +1,4 @@
-// Puts the last theme on the page before first paint. Written by src/theme.tsx.
+// Puts the last theme on the page before first paint. Written by useTheme in src/shell.tsx.
 (function () {
   try {
     var t = JSON.parse(localStorage.getItem("audium.theme") || "null");

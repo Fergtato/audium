@@ -163,7 +163,7 @@ npm run dev:server   # requests for new music, in another terminal
 | `src/views/` | Pages. Rows, cards and covers are in `src/ui.tsx`, song menus in `src/menu.tsx`. |
 | `server/` | The request server: Lidarr, Deezer and MusicBrainz clients |
 | `shared/music.ts` | Types, and the title matching that decides which album Lidarr gets |
-| `vendor/ui`, `src/music.css` | Copied from Cortex, whose Music app Audium takes its look from. To take in later changes, copy them again and keep the player icons in `Icon.tsx`. |
+| `vendor/hexium-*.tgz` | [Hexium](https://github.com/Fergtato/hexium), the design Audium shares with its sister apps. `npm run hexium update` takes in the latest. |
 
 </details>
 

@@ -1,9 +1,8 @@
 import { Head } from "./detail";
 import { useMemo, useState } from "react";
-import { Button, Icon, Input, Segmented, usePhone } from "@cortex/ui";
+import { Button, Icon, Input, Segmented, usePhone, useDialog } from "hexium";
 import { api, type AlbumListType, type Song } from "../lib/api";
 import { refresh, useAlbumPages, useArtists, usePlaylists, useStarred, useStations } from "../lib/data";
-import { useDialog } from "../lib/Dialog";
 import { cancelDownloads, removeDownloads, useDownloads } from "../lib/downloads";
 import { bytes, longTime, plural } from "../lib/format";
 import { useCanGet, useRequests } from "../lib/get";

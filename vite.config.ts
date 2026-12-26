@@ -8,13 +8,6 @@ const proxy = Object.fromEntries(["/rest", "/auth"].map((p) => [p, { target, cha
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: [
-      { find: /^@cortex\/ui$/, replacement: at("./vendor/ui/src/index.ts") },
-      { find: "@cortex/ui/styles.css", replacement: at("./vendor/ui/src/styles.css") },
-      { find: "@cortex/ui/phone.css", replacement: at("./vendor/ui/src/phone.css") },
-    ],
-  },
   build: { target: "safari16", assetsInlineLimit: 0 },
   server: { host: true, proxy },
   preview: { host: true, proxy },

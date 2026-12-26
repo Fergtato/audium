@@ -1,4 +1,4 @@
-import type { ThemePrefs } from "@cortex/ui";
+import type { ThemePrefs } from "hexium";
 import { createStore, readJson, useStore, writeJson } from "./store";
 
 export interface Prefs {

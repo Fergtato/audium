@@ -1,85 +1,5 @@
-/* The phone shell: floating bar and app drawer (phone mode only). */
-
-.ph-bar-wrap {
-  position: fixed; z-index: 60; left: 16px; right: 16px; bottom: var(--bar-gap);
-  display: flex; gap: 10px; pointer-events: none;
-  transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-out);
-}
-/* Out of the way while typing or while a sheet is up. */
-html[data-kb] .ph-bar-wrap, html[data-sheet-open] .ph-bar-wrap { transform: translateY(calc(100% + var(--bar-gap))); opacity: 0; }
-.ph-bar-wrap > * { pointer-events: auto; }
-html[data-kb] .ph-bar-wrap > *, html[data-sheet-open] .ph-bar-wrap > * { pointer-events: none; }
-
-.ph-bar {
-  flex: 1; display: flex; align-items: stretch; gap: 4px;
-  height: var(--bar-h); padding: 5px;
-  border: 1px solid var(--line-200); border-radius: 16px;
-}
-.ph-bar__btn {
-  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border: 0; border-radius: 11px; background: none; color: var(--ink-200); cursor: pointer;
-}
-.ph-bar__btn > span { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; }
-.ph-bar__btn[aria-current="page"] { color: var(--accent); }
-.ph-bar__btn:active { background: var(--fill-active); }
-
-.ph-cap {
-  flex: none; display: grid; place-items: center; width: var(--bar-h); height: var(--bar-h);
-  border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent, var(--bg-000));
-  box-shadow: var(--shadow-pop); cursor: pointer;
-}
-.ph-cap:active { transform: scale(.96); }
-.ph-cap { position: relative; }
-.ph-cap__count {
-  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center;
-  border-radius: 10px; background: var(--bg-000); color: var(--ink-100); border: 1px solid var(--line-200);
-  font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1;
-}
-
-/* The current app's sidebar, opposite Capture. */
-.ph-side {
-  flex: none; display: grid; place-items: center; width: var(--bar-h); height: var(--bar-h);
-  border: 1px solid var(--line-200); border-radius: 16px; color: var(--ink-200); cursor: pointer;
-}
-.ph-side:active { transform: scale(.96); }
-.ph-side[aria-expanded="true"] { color: var(--ink-100); }
-
-/* Page content clears the bar. */
-@media (max-width: 639px) {
-  .cx-canvas { padding-bottom: var(--page-bottom); }
-  .cx-toast { bottom: calc(var(--bar-h) + var(--bar-gap) + 12px); }
-}
-
-/* ---------- sign in ---------- */
-.auth-screen {
-  min-height: 100%; display: grid; place-items: center; padding: var(--space-4);
-  background:
-    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
-    radial-gradient(var(--line-100) 1px, transparent 1.2px) 0 0 / 16px 16px,
-    var(--bg-200);
-}
-.auth-card {
-  width: min(400px, 100%); border-radius: var(--radius-lg); border-color: var(--line-200);
-  animation: cx-scale-in var(--dur-3) var(--ease-out) both;
-}
-.auth-card .cx-panel__body { padding: var(--space-6) var(--space-5) var(--space-5); }
-.auth-brand { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
-.auth-brand .cx-rail__mark { margin: 0; width: 32px; height: 32px; }
-.auth-brand__name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-.auth-card .cx-page-head { margin-bottom: var(--space-5); }
-.auth-card .cx-page-head h1 { font-size: 22px; line-height: 28px; }
-.auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
-.auth-form .cx-input { height: 38px; }
-.auth-submit { height: 38px; margin-top: var(--space-1); }
-.auth-form .cx-btn--ghost { margin-top: calc(var(--space-2) * -1); }
-.auth-error {
-  margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
-  background: var(--negative-soft); color: var(--negative); font: var(--text-body-sm);
-}
-.auth-note { margin: 0; color: var(--ink-300); font: var(--text-body-sm); text-align: center; }
-
 /*
- * Audium: what the player adds to Cortex's Music styles (music.css).
+ * Audium: what the player adds to Hexium.
  * Design-system tokens only. The accent marks what is playing or switched on.
  */
 html, body { overflow: hidden; overscroll-behavior: none; }
@@ -336,28 +256,10 @@ html, body { overflow: hidden; overscroll-behavior: none; }
 .au-info > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: var(--space-3); min-height: 40px; border-bottom: 1px solid var(--line-100); }
 .au-info dt { color: var(--ink-300); } .au-info dd { margin: 0; overflow-wrap: anywhere; }
 .au-stars { display: inline-flex; margin-left: -8px; }
-.au-set { max-width: 860px; }
-.au-set__box { display: flex; flex-direction: column; border: 1px solid var(--line-100); border-radius: var(--radius-lg); background: var(--bg-300); padding: 0 var(--space-4); }
-.au-set__line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); min-height: 60px; padding: var(--space-3) 0; }
-.au-set__box > * + * { border-top: 1px solid var(--line-100); }
-.au-set__line > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.au-set__line strong { font-weight: 500; }
-.au-set__line > span > span, .au-set__note { color: var(--ink-300); font: var(--text-body-sm); max-width: 56ch; }
-.au-set__line > div { flex: none; }
-.au-set__note { margin: 0; padding: var(--space-3) 0; }
 .au-set__slide { width: 200px; display: flex; }
 .au-eq { padding: var(--space-4) 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .au-eq .mu-chips { margin-bottom: var(--space-2); }
 .au-eq__band { display: grid; grid-template-columns: 64px 1fr 32px; align-items: center; gap: var(--space-3); }
-.au-accents { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.au-accent { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: #050506; cursor: pointer; }
-.au-themes { padding: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4); }
-.au-theme { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.au-theme .cx-label { color: var(--ink-300); }
-.au-theme > div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.au-swatch { position: relative; display: flex; align-items: center; justify-content: space-between; width: 72px; height: 44px; padding: 0 10px; border: 1px solid; border-radius: var(--radius-sm); font: 600 14px/1 var(--font-sans); cursor: pointer; }
-.au-swatch i { width: 10px; height: 10px; border-radius: 50%; }
-.au-swatch[aria-pressed="true"], .au-accent[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .au-toast { padding: 6px 14px; }
 html[data-player] .au-toast { bottom: 100px; }
@@ -416,10 +318,7 @@ html[data-player] .au-toast { bottom: 100px; }
   .au-filter { flex-wrap: wrap; } .au-filter > .cx-field { flex: 1 1 100%; }
   .mu-toolbar { margin-bottom: 0; }
   .mu-tool .cx-select { height: 44px; font-size: 16px; }
-  .au-set__line { flex-wrap: wrap; } .au-set__line:has(.cx-seg, .au-accents, .au-set__slide) > div { width: 100%; }
-  .au-set__line:has(.cx-toggle) { flex-wrap: nowrap; }
-  .au-set__line .cx-seg { display: flex; } .au-set__line .cx-seg button { flex: 1; }
-  .au-accent { width: 36px; height: 36px; }
+  .cx-set__line:has(.au-set__slide) > div { width: 100%; }
   .au-set__slide { width: 100%; }
   .au-slider { height: 44px; } .au-slider__track { height: 6px; border-radius: 3px; }
   .au-full .au-slider { height: 40px; } .au-full .au-scrub > span { margin-top: -10px; }
@@ -461,5 +360,5 @@ html:has(.au-full) .au-toast { top: calc(var(--safe-top, 0px) + 64px); bottom: a
 .au-wanted { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line-100); }
 .au-missing { display: flex; flex-direction: column; gap: var(--space-3); }
 .au-set__places { display: flex; flex-direction: column; gap: var(--space-3); max-width: none; }
-.au-set__note.mu-conn__form { max-width: 520px; padding: var(--space-4) 0; }
+.cx-set__note.mu-conn__form { max-width: 520px; padding: var(--space-4) 0; }
 @media (max-width: 639px) { .mu-field .cx-select { height: 44px; font-size: 16px; } .au-set__places .mu-add__selects { grid-template-columns: 1fr; } }

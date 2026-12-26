@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Button, Icon, Segmented } from "@cortex/ui";
+import { Button, Icon, Segmented } from "hexium";
 import { api } from "../lib/api";
 import { useGenres } from "../lib/data";
 import { plural } from "../lib/format";

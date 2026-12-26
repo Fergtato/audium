@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Button, Icon, Input, Menu, MenuItem, MenuSeparator, Modal } from "@cortex/ui";
+import { Button, Icon, Input, Menu, MenuItem, MenuSeparator, Modal, useDialog } from "hexium";
 import { api, getSession, type Album, type Playlist, type Song } from "./lib/api";
 import { addToPlaylist, createPlaylist, getAlbum, getPlaylist, isLiked, refresh, setLiked, setRating, usePlaylists, useRating } from "./lib/data";
-import { useDialog } from "./lib/Dialog";
 import { download, isDownloaded, removeDownloads } from "./lib/downloads";
 import { bytes, clock, plural } from "./lib/format";
 import { radioFor } from "./lib/library";

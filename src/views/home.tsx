@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Icon, usePhone } from "@cortex/ui";
+import { Button, Icon, usePhone } from "hexium";
 import { coverUrl, getSession } from "../lib/api";
 import { getAlbum, queryClient, useAlbums, useArtists, useNowPlaying, usePlaylists, useStarred } from "../lib/data";
 import { seeded, shuffled, today } from "../lib/format";

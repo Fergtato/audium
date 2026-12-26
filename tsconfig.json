@@ -3,7 +3,7 @@
     "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler",
     "moduleDetection": "force", "isolatedModules": true, "allowImportingTsExtensions": true, "noEmit": true, "jsx": "react-jsx",
     "strict": true, "skipLibCheck": true, "noFallthroughCasesInSwitch": true, "resolveJsonModule": true,
-    "types": ["vite/client"], "baseUrl": ".", "paths": { "@cortex/ui": ["vendor/ui/src/index.ts"] }
+    "types": ["vite/client"]
   },
   "include": ["src", "shared"]
 }
